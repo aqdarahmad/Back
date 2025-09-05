@@ -70,6 +70,18 @@ app.get("/students/performance", async (req, res) => {
   }
 });
 
+
+app.get("/students/names", async (req, res) => {
+  try {
+    const students = await Student.find({}, { name: 1, student_id: 1, _id: 0 });
+    res.json(students);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
+
 app.listen(5000, () => console.log("Server running on http://localhost:5000"));
 app.get("/", (req, res) => {
   res.send("Backend is working!");
